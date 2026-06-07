@@ -1,0 +1,64 @@
+% ============================================================
+\section{Ejercicio 1: Perceptrón Simple}
+% ============================================================
+
+Se implementó un perceptrón simple con la regla de aprendizaje del perceptrón, actualizando los pesos en cada época según el error cometido sobre cada patrón con un learning rate $\eta = 0.01$. Las entradas se codificaron en $\{-1, 1\}$ y se entrenó para las funciones lógicas AND y OR, primero con 2 entradas y luego con 4.
+
+% --- 2 entradas ---
+\subsection*{Caso de 2 entradas}
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/perceptron_and}
+        \caption{Frontera de decisión --- AND}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/perceptron_or}
+        \caption{Frontera de decisión --- OR}
+    \end{subfigure}
+    \caption{Vectores de entrada y recta discriminadora aprendida por el perceptrón para las funciones AND y OR de 2 entradas.}
+    \label{fig:ej1_fronteras_2}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/ECM_perceptron_and}
+        \caption{ECM durante el entrenamiento --- AND}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/ECM_perceptron_or}
+        \caption{ECM durante el entrenamiento --- OR}
+    \end{subfigure}
+    \caption{Evolución del error cuadrático medio (ECM) durante el entrenamiento para las funciones AND y OR de 2 entradas.}
+    \label{fig:ej1_ecm_2}
+\end{figure}
+
+Ambas funciones son linealmente separables, por lo que el teorema de convergencia del perceptrón garantiza que el algoritmo encontrará una solución. En la Figura~\ref{fig:ej1_fronteras_2} se observa la recta discriminadora aprendida, que separa correctamente la clase positiva (amarillo) de la negativa (violeta). La evolución del ECM en la Figura~\ref{fig:ej1_ecm_2} muestra una convergencia abrupta característica del perceptrón: el error se mantiene aproximadamente constante mientras hay ejemplos mal clasificados y cae abruptamente a cero una vez que encuentra una solución. En el caso OR la convergencia es más rápida (6 épocas) que en AND (31 épocas), lo cual depende de la inicialización aleatoria de los pesos y de cuántas actualizaciones son necesarias para orientar correctamente la frontera.
+
+% --- 4 entradas ---
+\subsection*{Caso de 4 entradas}
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/ECM_perceptron_and_4}
+        \caption{ECM durante el entrenamiento --- AND}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/ECM_perceptron_or_4}
+        \caption{ECM durante el entrenamiento --- OR}
+    \end{subfigure}
+    \caption{Evolución del ECM durante el entrenamiento para las funciones AND y OR de 4 entradas.}
+    \label{fig:ej1_ecm_4}
+\end{figure}

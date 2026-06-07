@@ -1,0 +1,132 @@
+% ============================================================
+\section{Ejercicio 1: Perceptrón Simple}
+% ============================================================
+
+Se implementó un perceptrón simple con la regla de aprendizaje del perceptrón, actualizando los pesos en cada época según el error cometido sobre cada patrón con un learning rate $\eta = 0.01$. Las entradas se codificaron en $\{-1, 1\}$ y se entrenó para las funciones lógicas AND y OR, primero con 2 entradas y luego con 4.
+
+% --- 2 entradas ---
+\subsection*{Caso de 2 entradas}
+
+Ambas funciones son linealmente separables, por lo que el teorema de convergencia del perceptrón garantiza que el algoritmo encontrará una solución. En la figura~\ref{fig:ej1_fronteras_2} se observa la recta discriminadora aprendida, que separa correctamente la clase positiva (amarillo) de la negativa (violeta).
+
+\begin{figure}[htpb]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/perceptron_and}
+        \caption{Frontera de decisión --- AND}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/perceptron_or}
+        \caption{Frontera de decisión --- OR}
+    \end{subfigure}
+    \caption{Vectores de entrada y recta discriminadora aprendida por el perceptrón para las funciones AND y OR de 2 entradas.}
+    \label{fig:ej1_fronteras_2}
+\end{figure}
+
+La evolución del ECM en la figura~\ref{fig:ej1_ecm_2} muestra una convergencia abrupta característica del perceptrón: el error se mantiene aproximadamente constante mientras hay ejemplos mal clasificados y cae abruptamente a cero una vez que encuentra una solución. En el caso OR la convergencia es más rápida (6 épocas) que en AND (31 épocas), lo cual depende de la inicialización aleatoria de los pesos y de cuántas actualizaciones son necesarias para orientar correctamente la frontera (un learning rate bajo necesita de más iteraciones que uno alto).
+
+\begin{figure}[htpb]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/ECM_perceptron_and}
+        \caption{ECM durante el entrenamiento --- AND}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/ECM_perceptron_or}
+        \caption{ECM durante el entrenamiento --- OR}
+    \end{subfigure}
+    \caption{Evolución del error cuadrático medio (ECM) durante el entrenamiento para las funciones AND y OR de 2 entradas.}
+    \label{fig:ej1_ecm_2}
+\end{figure}
+
+% --- 4 entradas ---
+\subsection*{Caso de 4 entradas}
+
+Para el caso de 4 entradas no es posible visualizar la frontera de decisión directamente. Las funciones AND y OR siguen siendo linealmente separables en cualquier dimensión, por lo que el perceptrón converge en ambos casos. En la figura~\ref{fig:ej1_ecm_4} se observa que el descenso es más escalonado que en 2 entradas y aparecen algunos rebotes en el error, lo cual es esperable dado que el perceptrón puede deshacer correcciones previas al ajustar los pesos. En todos los casos el algoritmo converge en pocas épocas.
+
+\begin{figure}[htpb]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/ECM_perceptron_and_4}
+        \caption{ECM durante el entrenamiento --- AND}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/ECM_perceptron_or_4}
+        \caption{ECM durante el entrenamiento --- OR}
+    \end{subfigure}
+    \caption{Evolución del ECM durante el entrenamiento para las funciones AND y OR de 4 entradas.}
+    \label{fig:ej1_ecm_4}
+\end{figure}
+
+% ============================================================
+\section{Ejercicio 2: Capacidad del Perceptrón Simple}
+% ============================================================
+
+Para estudiar la capacidad del perceptrón, se generaron conjuntos de $P$ patrones aleatorios con entradas uniformes en $[-1, 1]$ y etiquetas aleatorias en $\{-1, 1\}$. Para cada valor de $P$, se repitió el entrenamiento 50 veces y se registró la fracción de veces en que el perceptrón convergió. Este experimento se realizó para dos dimensiones: $N = 4$ y $N = 30$ entradas.
+
+Se sabe que la probabilidad de que $P$ patrones aleatorios en $\mathbb{R}^N$ sean linealmente separables es aproximadamente 1 para $P < 2N$ y cae rápidamente a 0 para $P > 2N$. En la figura~\ref{fig:ej2_capacidad} se puede observar que los resultados obtenidos coinciden con esta predicción teórica: en ambos casos la capacidad se mantiene cercana a 1 para pocos patrones y cae bruscamente alrededor de $P = 2N$ (línea roja punteada).
+
+\begin{figure}[htpb]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej2/capacidad_4}
+        \caption{$N = 4$ entradas}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej2/capacidad_30}
+        \caption{$N = 30$ entradas}
+    \end{subfigure}
+    \caption{Fracción de convergencia del perceptrón en función de la cantidad de patrones, para $N = 4$ y $N = 30$ entradas. La línea roja indica el umbral teórico $P = 2N$.}
+    \label{fig:ej2_capacidad}
+\end{figure}
+
+Vale notar que la curva para $N = 30$ presenta más oscilaciones que la de $N = 4$, lo cual se debe a que se usaron menos repeticiones por punto (20 vs.\ 50), resultando en estimaciones estadísticas menos estables. En ambos casos, sin embargo, la transición de alta a baja capacidad ocurre claramente en torno al umbral predicho.
+
+% ============================================================
+\section{Ejercicio 3: Perceptrón Multicapa - XOR}
+% ============================================================
+
+El perceptrón simple no puede resolver la función XOR porque no es linealmente separable. Para resolverla es necesario agregar al menos una capa oculta, lo que permite aprender fronteras de decisión no lineales. Se implementó un perceptrón multicapa (MLP) con backpropagation en modo batch, y se entrenó para resolver la función XOR de 2 y de 4 entradas.
+
+\subsection*{XOR de 2 entradas}
+
+La red utilizada tiene una capa oculta con 4 neuronas y una neurona de salida. En la figura~\ref{fig:ej3_error_2} se observa que el error desciende suavemente desde el inicio y converge a valores cercanos a 0 en aproximadamente 5000 épocas, con un perfil de caída bastante brusco.
+
+\begin{figure}[htpb]
+    \centering
+    \includegraphics[width=0.6\textwidth]{img/ej3/error_xor_2}
+    \caption{Evolución del error cuadrático medio durante el entrenamiento para XOR de 2 entradas.}
+    \label{fig:ej3_error_2}
+\end{figure}
+
+En la figura~\ref{fig:ej3_frontera_2} se visualiza la frontera de decisión aprendida. Se puede ver que la red construye una región diagonal que captura correctamente los dos patrones positivos (rojo) separándolos de los negativos (azul), algo que ninguna recta podría lograr.
+
+\begin{figure}[htpb]
+    \centering
+    \includegraphics[width=0.6\textwidth]{img/ej3/frontera_xor_2}
+    \caption{Frontera de decisión aprendida por el MLP para XOR de 2 entradas.}
+    \label{fig:ej3_frontera_2}
+\end{figure}
+
+\subsection*{XOR de 4 entradas}
+
+Para 4 entradas el problema tiene 16 patrones (todas las combinaciones binarias), siendo la salida 1 cuando la suma de las entradas es impar. No es posible visualizar la frontera de decisión en 4 dimensiones, por lo que se muestra únicamente la evolución del error en la figura~\ref{fig:ej3_error_4}. La convergencia es más lenta (requiere unas 50000 épocas) y presenta una meseta pronunciada alrededor de la época 25000, característica típica del entrenamiento de MLPs donde la red debe reorganizar sus representaciones internas para superar un mínimo local. El modelo converge correctamente y clasifica todos los patrones sin error.
+
+\begin{figure}[htpb]
+    \centering
+    \includegraphics[width=0.6\textwidth]{img/ej3/error_xor_4}
+    \caption{Evolución del error cuadrático medio durante el entrenamiento para XOR de 4 entradas.}
+    \label{fig:ej3_error_4}
+\end{figure}

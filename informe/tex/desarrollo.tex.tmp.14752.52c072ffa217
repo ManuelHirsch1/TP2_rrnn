@@ -1,0 +1,60 @@
+% ============================================================
+\section{Ejercicio 1: Perceptrón Simple}
+% ============================================================
+
+% --- 2 entradas ---
+\subsection*{Caso de 2 entradas}
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/perceptron_and}
+        \caption{Frontera de decisión --- AND}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/perceptron_or}
+        \caption{Frontera de decisión --- OR}
+    \end{subfigure}
+    \caption{Vectores de entrada y recta discriminadora aprendida por el perceptrón para las funciones AND y OR de 2 entradas.}
+    \label{fig:ej1_fronteras_2}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/ECM_perceptron_and}
+        \caption{ECM durante el entrenamiento --- AND}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/ECM_perceptron_or}
+        \caption{ECM durante el entrenamiento --- OR}
+    \end{subfigure}
+    \caption{Evolución del error cuadrático medio (ECM) durante el entrenamiento para las funciones AND y OR de 2 entradas.}
+    \label{fig:ej1_ecm_2}
+\end{figure}
+
+% --- 4 entradas ---
+\subsection*{Caso de 4 entradas}
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/ECM_perceptron_and_4}
+        \caption{ECM durante el entrenamiento --- AND}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ej1/ECM_perceptron_or_4}
+        \caption{ECM durante el entrenamiento --- OR}
+    \end{subfigure}
+    \caption{Evolución del ECM durante el entrenamiento para las funciones AND y OR de 4 entradas.}
+    \label{fig:ej1_ecm_4}
+\end{figure}
